@@ -1,26 +1,23 @@
-# Level 01 Quick Reference
+# Level 1 commands
 
-## Nmap (Simple First)
 ```bash
-sudo nmap -sn 192.168.56.0/24     # Find live hosts on Host-Only lab
-nmap -sV <TARGET_IP>              # Open ports + software versions
-nmap -p- <TARGET_IP>              # Full 65,535 TCP ports (when needed)
-```
+# find target IP on host-only network
+sudo nmap -sn 192.168.56.0/24
 
-## Web Fingerprinting
-```bash
-curl -sI http://<TARGET_IP>/
-curl -s http://<TARGET_IP>/ | grep -i generator
-whatweb http://<TARGET_IP>/
-```
+# basic port + version scan
+nmap -sV <ip>
 
-## Offline Exploit Search
-```bash
-searchsploit <app> <version>
-searchsploit -m <ID>              # Copy exploit into current folder
-```
+# check full tcp ports if nothing interesting shows up
+nmap -p- <ip>
 
-## Basic Linux SUID Check
-```bash
+# quick web tech check
+curl -sI http://<ip>/
+whatweb http://<ip>/
+
+# offline exploit search
+searchsploit <name> <version>
+searchsploit -m <id>
+
+# SUID binaries
 find / -perm -4000 -type f 2>/dev/null
 ```
