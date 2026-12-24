@@ -1,23 +1,26 @@
-# Level 1 commands
+# Level 01 Cheatsheet ⚡
+
+Quick commands used across DC-1 & Basic Pentesting 1.
 
 ```bash
-# find target IP on host-only network
+# Find target IP on Host-Only lab
 sudo nmap -sn 192.168.56.0/24
 
-# basic port + version scan
+# Simple port + version scan
 nmap -sV <ip>
 
-# check full tcp ports if nothing interesting shows up
+# Full TCP scan (when standard ports aren't enough)
 nmap -p- <ip>
 
-# quick web tech check
+# Quick web fingerprinting
 curl -sI http://<ip>/
+curl -s http://<ip>/ | grep -i generator
 whatweb http://<ip>/
 
-# offline exploit search
-searchsploit <name> <version>
+# Offline exploit search & copy
+searchsploit <app> <version>
 searchsploit -m <id>
 
-# SUID binaries
+# Linux SUID binaries check
 find / -perm -4000 -type f 2>/dev/null
 ```
